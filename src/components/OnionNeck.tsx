@@ -1,116 +1,243 @@
 import { useMemo, useEffect } from 'react';
 
 import {
-  LatheGeometry,
-  Vector2,
+  BufferGeometry,
+  Float32BufferAttribute,
+  Color,
   Vector3,
-  CatmullRomCurve3
+  CatmullRomCurve3,
+  DoubleSide
 } from 'three';
 
-// Dried neck profile
-const neckProfile = [
-  new Vector2(0.00, 0.00),
-  new Vector2(0.15, 0.00),
-  new Vector2(0.13, 0.06),
-  new Vector2(0.105, 0.13),
-  new Vector2(0.085, 0.21),
-  new Vector2(0.065, 0.29),
-  new Vector2(0.045, 0.36),
-  new Vector2(0.025, 0.40),
-  new Vector2(0.00, 0.40)
-];
+// Neck geometry configuration
+const radialSegments = 96;
+const heightSegments = 40;
+const neckHeight = 0.34;
 
-// Natural dried skin colours
+// Natural colour transition
+const purpleColour = new Color('#963951');
+const transitionColour = new Color('#98534e');
+const brownColour = new Color('#a17b55');
+const dryColour = new Color('#c6a77b');
+
+// Natural dried fibre colours
 const fibreColours = [
-  '#713b39',
-  '#946044',
+  '#97564c',
+  '#a57855',
   '#b38b61',
   '#c4a47b',
-  '#82543d',
-  '#6e4234'
+  '#a18462',
+  '#90664b'
 ];
 
-// Generate dried neck fibres
-const neckFibres = Array.from({ length: 36 }, (_, i) => {
+// Calculate the organic neck surface
+function getNeckPoint(angle: number, t: number) {
 
-  const angle = (i / 36) * Math.PI * 2;
+  // Gradual taper without excessive flaring
+  const radius =
+    0.19 * Math.pow(1 - t, 2.2) + 0.045;
 
-  const height = 0.25 + (i % 7) * 0.023;
+  // Natural compressed skin folds
+  const folds =
+    1 +
+    Math.sin(angle * 7 + t * 5) * 0.09 +
+    Math.cos(angle * 13 - t * 8) * 0.045 +
+    Math.sin(angle * 19 + t * 3) * 0.025;
 
-  return new CatmullRomCurve3([
-    new Vector3(
-      Math.cos(angle) * 0.145,
-      0.015,
-      Math.sin(angle) * 0.145
-    ),
-    new Vector3(
-      Math.cos(angle + 0.15) * 0.105 + 0.015,
-      0.13,
-      Math.sin(angle + 0.15) * 0.105
-    ),
-    new Vector3(
-      Math.cos(angle + 0.35) * 0.07 + 0.045,
-      0.25,
-      Math.sin(angle + 0.35) * 0.07
-    ),
-    new Vector3(
-      Math.cos(angle + 0.6) * 0.035 + 0.07,
-      height,
-      Math.sin(angle + 0.6) * 0.035
-    )
-  ]);
+  // Subtle twisting
+  const twist = angle + t * 0.65;
 
-});
+  // Natural sideways bend
+  const bend = t * t * 0.065;
+
+  // Flatten the upper stalk
+  const compression = 1 - t * 0.35;
+
+  // Uneven dried leaf tips
+  const tornEdge =
+    Math.pow(t, 5) * (
+      Math.sin(angle * 3) * 0.035 +
+      Math.cos(angle * 7) * 0.018 +
+      Math.sin(angle * 11) * 0.008
+    );
+
+  return new Vector3(
+    Math.cos(twist) * radius * folds + bend,
+
+    t * neckHeight + tornEdge,
+
+    Math.sin(twist) *
+      radius *
+      folds *
+      compression
+  );
+}
+
+// Generate colour according to neck height
+function getNeckColour(angle: number, t: number) {
+
+  let colour: Color;
+
+  if (t < 0.35) {
+
+    colour = purpleColour.clone().lerp(
+      transitionColour,
+      t / 0.35
+    );
+
+  } else if (t < 0.70) {
+
+    colour = transitionColour.clone().lerp(
+      brownColour,
+      (t - 0.35) / 0.35
+    );
+
+  } else {
+
+    colour = brownColour.clone().lerp(
+      dryColour,
+      (t - 0.70) / 0.30
+    );
+
+  }
+
+  // Subtle natural colour variation
+  const variation =
+    1 +
+    Math.sin(angle * 11 + t * 8) * 0.08 +
+    Math.cos(angle * 17 - t * 5) * 0.04;
+
+  return colour.multiplyScalar(variation);
+}
+
+// Generate fibres that follow the neck surface
+const neckFibres = Array.from(
+  { length: 48 },
+  (_, index) => {
+
+    const angle =
+      (index / 48) * Math.PI * 2;
+
+    const start =
+      0.08 + (index % 5) * 0.025;
+
+    const end =
+      0.78 + (index % 7) * 0.035;
+
+    const points: Vector3[] = [];
+
+    for (let i = 0; i <= 16; i++) {
+
+      const t =
+        start + (end - start) * (i / 16);
+
+      const point = getNeckPoint(angle, t);
+
+      // Match the revised neck twisting angle
+      const twist = angle + t * 0.65;
+
+      // Lift fibres slightly above the surface
+      point.x += Math.cos(twist) * 0.0015;
+      point.z += Math.sin(twist) * 0.0015;
+
+      points.push(point);
+
+    }
+
+    return {
+      curve: new CatmullRomCurve3(points),
+
+      thickness:
+        0.0008 + (index % 4) * 0.0003,
+
+      colour:
+        fibreColours[index % fibreColours.length]
+    };
+
+  }
+);
 
 export default function OnionNeck() {
 
   const neckGeometry = useMemo(() => {
 
-    const geometry = new LatheGeometry(
-      neckProfile,
-      64
-    );
+    const geometry = new BufferGeometry();
 
-    const positions = geometry.attributes.position;
+    const positions: number[] = [];
+    const colours: number[] = [];
+    const indices: number[] = [];
 
-    for (let i = 0; i < positions.count; i++) {
+    // Generate the organic neck surface
+    for (let y = 0; y <= heightSegments; y++) {
 
-      const x = positions.getX(i);
-      const y = positions.getY(i);
-      const z = positions.getZ(i);
+      const t = y / heightSegments;
 
-      const angle = Math.atan2(z, x);
+      for (let x = 0; x < radialSegments; x++) {
 
-      // Irregular dried surface
-      const wrinkles =
-        1 +
-        Math.sin(angle * 9 + y * 12) * 0.12 +
-        Math.cos(angle * 17 - y * 8) * 0.06;
+        const angle =
+          (x / radialSegments) * Math.PI * 2;
 
-      // Gradual twisting
-      const twist = y * 1.8;
+        const point = getNeckPoint(angle, t);
 
-      const twistedX =
-        x * Math.cos(twist) -
-        z * Math.sin(twist);
+        const colour = getNeckColour(angle, t);
 
-      const twistedZ =
-        x * Math.sin(twist) +
-        z * Math.cos(twist);
+        positions.push(
+          point.x,
+          point.y,
+          point.z
+        );
 
-      // Natural bending towards one side
-      const bend = y * y * 0.45;
+        colours.push(
+          colour.r,
+          colour.g,
+          colour.b
+        );
 
-      positions.setXYZ(
-        i,
-        twistedX * wrinkles + bend,
-        y,
-        twistedZ * wrinkles
-      );
+      }
 
     }
 
-    positions.needsUpdate = true;
+    // Connect vertices into triangles
+    // Wrap the final segment to avoid a vertical seam
+    for (let y = 0; y < heightSegments; y++) {
+
+      for (let x = 0; x < radialSegments; x++) {
+
+        const nextX =
+          (x + 1) % radialSegments;
+
+        const a =
+          y * radialSegments + x;
+
+        const b =
+          (y + 1) * radialSegments + x;
+
+        const c =
+          y * radialSegments + nextX;
+
+        const d =
+          (y + 1) * radialSegments + nextX;
+
+        indices.push(
+          a, b, c,
+          b, d, c
+        );
+
+      }
+
+    }
+
+    geometry.setAttribute(
+      'position',
+      new Float32BufferAttribute(positions, 3)
+    );
+
+    geometry.setAttribute(
+      'color',
+      new Float32BufferAttribute(colours, 3)
+    );
+
+    geometry.setIndex(indices);
 
     geometry.computeVertexNormals();
     geometry.computeBoundingBox();
@@ -120,7 +247,7 @@ export default function OnionNeck() {
 
   }, []);
 
-  // Release geometry resources
+  // Release geometry resources when unmounted
   useEffect(() => {
 
     return () => {
@@ -130,9 +257,9 @@ export default function OnionNeck() {
   }, [neckGeometry]);
 
   return (
-    <group position={[0, 1.43, 0]}>
+    <group position={[0, 1.16, 0]}>
 
-      {/* Main dried stalk */}
+      {/* Organic dried neck surface */}
       <mesh
         geometry={neckGeometry}
         castShadow
@@ -140,32 +267,32 @@ export default function OnionNeck() {
       >
 
         <meshStandardMaterial
-          color="#8d6248"
-          roughness={0.98}
+          vertexColors
+          roughness={0.96}
           metalness={0}
+          side={DoubleSide}
+          envMapIntensity={0.4}
         />
 
       </mesh>
 
-      {/* Individual dried neck fibres */}
-      {neckFibres.map((curve, index) => (
+      {/* Fine dried skin fibres */}
+      {neckFibres.map((fibre, index) => (
 
         <mesh key={index}>
 
           <tubeGeometry
             args={[
-              curve,
-              20,
-              0.003 + (index % 4) * 0.001,
+              fibre.curve,
+              24,
+              fibre.thickness,
               5,
               false
             ]}
           />
 
           <meshStandardMaterial
-            color={
-              fibreColours[index % fibreColours.length]
-            }
+            color={fibre.colour}
             roughness={1}
             metalness={0}
           />

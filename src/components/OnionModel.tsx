@@ -4,10 +4,12 @@ import { useTexture } from '@react-three/drei';
 
 import {
   Vector2,
+  Vector3,
   SRGBColorSpace,
   NoColorSpace,
   RepeatWrapping,
-  LatheGeometry
+  LatheGeometry,
+  SplineCurve
 } from 'three';
 
 import type { Group } from 'three';
@@ -16,27 +18,35 @@ import OnionHotspot from './OnionHotspot';
 import OnionNeck from './OnionNeck';
 import OnionRoots from './OnionRoots';
 
-// Natural red onion body profile
+// Geometry configuration
+const radialSegments = 192;
+const profileSegments = 160;
+
+// Natural rounded red onion profile
 const onionProfile = [
   new Vector2(0.00, -1.05),
   new Vector2(0.18, -1.05),
-  new Vector2(0.38, -1.02),
-  new Vector2(0.62, -0.93),
-  new Vector2(0.85, -0.79),
-  new Vector2(1.05, -0.60),
-  new Vector2(1.20, -0.35),
-  new Vector2(1.26, -0.10),
-  new Vector2(1.25,  0.15),
-  new Vector2(1.16,  0.38),
-  new Vector2(1.00,  0.60),
-  new Vector2(0.80,  0.78),
-  new Vector2(0.58,  0.96),
-  new Vector2(0.38,  1.12),
-  new Vector2(0.23,  1.28),
-  new Vector2(0.15,  1.40),
-  new Vector2(0.12,  1.50),
-  new Vector2(0.00,  1.50),
+  new Vector2(0.38, -1.03),
+  new Vector2(0.62, -0.96),
+  new Vector2(0.85, -0.84),
+  new Vector2(1.06, -0.66),
+  new Vector2(1.22, -0.43),
+  new Vector2(1.30, -0.17),
+  new Vector2(1.31,  0.08),
+  new Vector2(1.26,  0.32),
+  new Vector2(1.15,  0.54),
+  new Vector2(0.99,  0.74),
+  new Vector2(0.80,  0.91),
+  new Vector2(0.60,  1.04),
+  new Vector2(0.42,  1.14),
+  new Vector2(0.30,  1.20),
+  new Vector2(0.19,  1.27),
+  new Vector2(0.10,  1.31),
+  new Vector2(0.00,  1.31)
 ];
+
+// Material normal map strength
+const normalScale = new Vector2(0.20, 0.20);
 
 // Component properties
 interface OnionModelProps {
@@ -93,16 +103,31 @@ export default function OnionModel({
     onionRoughnessTexture
   ]);
 
-  // Generate natural, slightly irregular onion geometry
+  // Generate smooth, natural onion geometry
   const onionGeometry = useMemo(() => {
 
+    // Interpolate the onion profile
+    const profileCurve = new SplineCurve(
+      onionProfile
+    );
+
+    // Generate a smooth curved profile
+    const smoothProfile = profileCurve
+      .getPoints(profileSegments)
+      .map(point => new Vector2(
+        Math.max(0, point.x),
+        point.y
+      ));
+
+    // Generate high-resolution bulb geometry
     const geometry = new LatheGeometry(
-      onionProfile,
-      128
+      smoothProfile,
+      radialSegments
     );
 
     const positions = geometry.attributes.position;
 
+    // Apply subtle natural deformation
     for (let i = 0; i < positions.count; i++) {
 
       const x = positions.getX(i);
@@ -111,23 +136,28 @@ export default function OnionModel({
 
       const angle = Math.atan2(z, x);
 
-      const radius = Math.sqrt(x * x + z * z);
+      const radius = Math.sqrt(
+        x * x + z * z
+      );
 
-      // Reduce deformation near the neck and root base
-      const bodyInfluence = Math.min(radius / 1.2, 1);
+      // Reduce deformation near the neck and roots
+      const bodyInfluence =
+        Math.min(radius / 1.2, 1);
 
       // Natural asymmetry
       const asymmetry =
-        Math.sin(angle * 2 + 0.5) * 0.035 +
-        Math.cos(angle * 3 + y * 1.5) * 0.018;
+        Math.sin(angle * 2 + 0.5) * 0.025 +
+        Math.cos(angle * 3 + y * 1.5) * 0.012;
 
-      // Subtle surface irregularities
+      // Fine organic surface irregularities
       const irregularity =
-        Math.sin(angle * 7 + y * 3) * 0.006 +
-        Math.cos(angle * 11 - y * 4) * 0.003;
+        Math.sin(angle * 7 + y * 3) * 0.003 +
+        Math.cos(angle * 11 - y * 4) * 0.0015;
 
       const deformation =
-        1 + (asymmetry + irregularity) * bodyInfluence;
+        1 +
+        (asymmetry + irregularity) *
+        bodyInfluence;
 
       positions.setXYZ(
         i,
@@ -140,7 +170,58 @@ export default function OnionModel({
 
     positions.needsUpdate = true;
 
+    // Recalculate surface normals
     geometry.computeVertexNormals();
+
+    // Smooth normals along the rotational seam
+    const normals = geometry.attributes.normal;
+
+    const profileLength = smoothProfile.length;
+
+    const normal = new Vector3();
+
+    for (let i = 0; i < profileLength; i++) {
+
+      const first = i;
+
+      const last =
+        radialSegments * profileLength + i;
+
+      normal.set(
+        normals.getX(first) + normals.getX(last),
+        normals.getY(first) + normals.getY(last),
+        normals.getZ(first) + normals.getZ(last)
+      ).normalize();
+
+      normals.setXYZ(
+        first,
+        normal.x,
+        normal.y,
+        normal.z
+      );
+
+      normals.setXYZ(
+        last,
+        normal.x,
+        normal.y,
+        normal.z
+      );
+
+    }
+
+    // Correct normals at the collapsed top and bottom poles
+    for (let i = 0; i <= radialSegments; i++) {
+
+      const bottom = i * profileLength;
+      const top = bottom + profileLength - 1;
+
+      normals.setXYZ(bottom, 0, -1, 0);
+      normals.setXYZ(top, 0, 1, 0);
+
+    }
+
+    normals.needsUpdate = true;
+
     geometry.computeBoundingBox();
     geometry.computeBoundingSphere();
 
@@ -161,7 +242,9 @@ export default function OnionModel({
   useFrame((_state, delta) => {
 
     if (onionRef.current && isRotating) {
+
       onionRef.current.rotation.y += delta * 0.4;
+
     }
 
   });
@@ -170,7 +253,9 @@ export default function OnionModel({
   useEffect(() => {
 
     if (onionRef.current) {
+
       onionRef.current.rotation.set(0, 0, 0);
+
     }
 
   }, [resetKey]);
@@ -188,11 +273,11 @@ export default function OnionModel({
         <meshStandardMaterial
   map={onionTexture}
   normalMap={onionNormalTexture}
-  normalScale={new Vector2(0.45, 0.45)}
+  normalScale={normalScale}
   roughnessMap={onionRoughnessTexture}
-  roughness={0.85}
+  roughness={1.0}
   metalness={0}
-  envMapIntensity={0.8}
+  envMapIntensity={0.5}
 />
 
       </mesh>
@@ -203,12 +288,10 @@ export default function OnionModel({
       {/* Realistic dried onion roots */}
       <OnionRoots />
 
-      {/* Interactive onion hotspots */}
-
       {/* Hotspot 1 - Onion neck */}
       <OnionHotspot
         number={1}
-        position={[0.06, 1.68, 0.18]}
+        position={[0.15, 1.55, 0.22]}
         title="Onion Neck"
         description="A properly dried neck helps protect the bulb against moisture entry and storage diseases."
         isOpen={activeHotspot === 1}
@@ -219,18 +302,19 @@ export default function OnionModel({
       {/* Hotspot 2 - Protective skin */}
       <OnionHotspot
         number={2}
-        position={[0.85, 0.55, 0.65]}
+        position={[0.95, 0.55, 0.75]}
         title="Protective Skin"
         description="The dry outer layers protect the bulb against moisture loss and physical damage."
         isOpen={activeHotspot === 2}
         onSelect={onHotspotSelect}
+        onHotspotClose={undefined}
         onClose={onHotspotClose}
       />
 
       {/* Hotspot 3 - Onion bulb */}
       <OnionHotspot
         number={3}
-        position={[-0.85, -0.35, 0.95]}
+        position={[-0.92, -0.35, 1.02]}
         title="Onion Bulb"
         description="The bulb consists of fleshy layers that store nutrients and carbohydrates."
         isOpen={activeHotspot === 3}

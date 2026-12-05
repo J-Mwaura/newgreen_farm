@@ -1,26 +1,155 @@
+/* ========================================
+   1. APPLICATION
+======================================== */
+
 .app {
   min-height: 100vh;
-  background-color: #f5f3eb;
-  color: #183b28;
+  background-color: var(--colour-background);
+  color: var(--colour-text);
 }
 
-.header {
-  padding: 24px;
-  background-color: #163b28;
-  color: white;
-  text-align: center;
+
+/* ========================================
+   2. WEBSITE HEADER
+======================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  background-color: var(--colour-primary);
+  color: var(--colour-white);
+
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
 }
 
-.header h1 {
-  margin: 0;
-  letter-spacing: 4px;
-  font-size: 28px;
+.header-container {
+  max-width: var(--container-width);
+  min-height: var(--header-height);
+
+  margin: 0 auto;
+  padding: 16px 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
 }
 
-.header p {
-  margin: 8px 0 0;
-  color: #b9d69c;
+
+/* ========================================
+   3. FARM BRANDING
+======================================== */
+
+.farm-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
 }
+
+.brand-icon {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(185, 214, 156, 0.35);
+  border-radius: 12px;
+
+  color: var(--colour-accent);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.brand-name {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.brand-location {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: var(--colour-accent);
+}
+
+
+/* ========================================
+   4. DESKTOP NAVIGATION
+======================================== */
+
+.desktop-navigation {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.desktop-navigation a {
+  position: relative;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  color: rgba(255, 255, 255, 0.9);
+
+  transition: color 0.2s ease;
+}
+
+.desktop-navigation a:hover {
+  color: var(--colour-accent);
+}
+
+.desktop-navigation a::after {
+  content: '';
+
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+
+  width: 0;
+  height: 2px;
+
+  background-color: var(--colour-accent);
+
+  transition: width 0.25s ease;
+}
+
+.desktop-navigation a:hover::after {
+  width: 100%;
+}
+
+
+/* ========================================
+   5. MOBILE NAVIGATION
+======================================== */
+
+.mobile-menu-button {
+  display: none;
+
+  background: transparent;
+  border: none;
+  color: var(--colour-white);
+
+  padding: 8px;
+}
+
+.mobile-navigation {
+  display: none;
+}
+
+
+/* ========================================
+   6. HERO SECTION
+======================================== */
 
 .hero {
   padding: 40px 20px;
@@ -32,11 +161,35 @@
   margin-bottom: 12px;
 }
 
+
+/* ========================================
+   7. INTERACTIVE 3D ONION VIEWER
+======================================== */
+
+.onion-experience {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
 .onion-viewer {
+  position: relative;
+
   width: 100%;
   max-width: 900px;
   height: 450px;
+
   margin: 0 auto;
+
+  background: radial-gradient(
+    ellipse at center,
+    #ffffff 0%,
+    #f5f3eb 55%,
+    #e9e8df 100%
+  );
+
+  border-radius: 24px;
+  overflow: hidden;
 }
 
 .viewer-instructions {
@@ -44,7 +197,10 @@
   color: #64765c;
 }
 
-/* Interactive onion hotspots */
+
+/* ========================================
+   8. INTERACTIVE ONION HOTSPOTS
+======================================== */
 
 .hotspot-container {
   position: relative;
@@ -93,7 +249,7 @@
   padding: 16px;
 
   background-color: white;
-  color: #183b28;
+  color: var(--colour-text);
 
   border: 1px solid #dce5d7;
   border-radius: 12px;
@@ -131,19 +287,17 @@
   background-color: #367c49;
 }
 
-/* Interactive viewer controls */
 
-.onion-experience {
-  width: 100%;
-  max-width: 1000px;
-  margin: 0 auto;
-}
+/* ========================================
+   9. INTERACTIVE VIEWER CONTROLS
+======================================== */
 
 .viewer-controls {
   display: flex;
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
+
   gap: 12px;
   margin-top: 16px;
 }
@@ -187,32 +341,91 @@
   color: #64765c;
 }
 
-/* Professional 3D product presentation */
-.onion-viewer {
-  position: relative;
-  background: radial-gradient(
-    ellipse at center,
-    #ffffff 0%,
-    #f5f3eb 55%,
-    #e9e8df 100%
-  );
-  border-radius: 24px;
-  overflow: hidden;
-}
 
-/* 3D model loading indicator */
+/* ========================================
+   10. 3D MODEL LOADING INDICATOR
+======================================== */
+
 .model-loading {
   white-space: nowrap;
+
   padding: 12px 20px;
+
   background-color: rgba(255, 255, 255, 0.95);
   color: #205a36;
+
   border-radius: 8px;
+
   font-size: 14px;
   font-weight: 500;
+
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
 }
 
+
+/* ========================================
+   11. TABLET RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 900px) {
+
+  .header-container {
+    padding: 14px 20px;
+  }
+
+  .desktop-navigation {
+    display: none;
+  }
+
+  .mobile-menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-navigation {
+    display: flex;
+    flex-direction: column;
+
+    padding: 8px 24px 24px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .mobile-navigation a {
+    padding: 16px 0;
+
+    font-size: 15px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .mobile-navigation a:hover {
+    color: var(--colour-accent);
+  }
+
+}
+
+
+/* ========================================
+   12. MOBILE RESPONSIVE DESIGN
+======================================== */
+
 @media (max-width: 600px) {
+
+  .hero {
+    padding: 30px 16px;
+  }
+
+  .hero h2 {
+    font-size: 26px;
+  }
+
+  .onion-viewer {
+    height: 350px;
+    border-radius: 16px;
+  }
+
   .viewer-control-button {
     padding: 10px 16px;
     font-size: 12px;
@@ -221,14 +434,77 @@
   .viewer-controls {
     gap: 8px;
   }
+
+  .hotspot-information {
+    width: 180px;
+    padding: 12px;
+  }
+
+  .hotspot-information h3 {
+    font-size: 14px;
+  }
+
+  .hotspot-information p {
+    font-size: 12px;
+  }
+
+  .rotation-status {
+    font-size: 12px;
+  }
+
 }
 
-@media (max-width: 600px) {
-  .hero h2 {
-    font-size: 26px;
+
+/* ========================================
+   13. SMALL MOBILE DEVICES
+======================================== */
+
+@media (max-width: 480px) {
+
+  .brand-name {
+    font-size: 15px;
+    letter-spacing: 1.5px;
   }
 
-  .onion-viewer {
-    height: 350px;
+  .brand-location {
+    font-size: 9px;
+    letter-spacing: 1.5px;
   }
+
+  .brand-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .farm-brand {
+    gap: 8px;
+  }
+
+  .header-container {
+    padding: 12px 16px;
+    gap: 12px;
+  }
+
+}
+
+
+/* ========================================
+   14. ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hotspot-button,
+  .viewer-control-button,
+  .desktop-navigation a,
+  .desktop-navigation a::after {
+    transition: none;
+  }
+
+  .hotspot-button:hover,
+  .hotspot-button.active,
+  .viewer-control-button:hover {
+    transform: none;
+  }
+
 }
