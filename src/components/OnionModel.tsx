@@ -45,9 +45,6 @@ const onionProfile = [
   new Vector2(0.00,  1.31)
 ];
 
-// Material normal map strength
-const normalScale = new Vector2(0.20, 0.20);
-
 // Component properties
 interface OnionModelProps {
   isRotating: boolean;
