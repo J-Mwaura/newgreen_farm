@@ -272,10 +272,7 @@ export default function OnionModel({
 
         <meshStandardMaterial
   map={onionTexture}
-  normalMap={onionNormalTexture}
-  normalScale={normalScale}
-  roughnessMap={onionRoughnessTexture}
-  roughness={1.0}
+  roughness={0.85}
   metalness={0}
   envMapIntensity={0.5}
 />
@@ -301,15 +298,14 @@ export default function OnionModel({
 
       {/* Hotspot 2 - Protective skin */}
       <OnionHotspot
-        number={2}
-        position={[0.95, 0.55, 0.75]}
-        title="Protective Skin"
-        description="The dry outer layers protect the bulb against moisture loss and physical damage."
-        isOpen={activeHotspot === 2}
-        onSelect={onHotspotSelect}
-        onHotspotClose={undefined}
-        onClose={onHotspotClose}
-      />
+  number={2}
+  position={[0.95, 0.55, 0.75]}
+  title="Protective Skin"
+  description="The dry outer layers protect the bulb against moisture loss and physical damage."
+  isOpen={activeHotspot === 2}
+  onSelect={onHotspotSelect}
+  onClose={onHotspotClose}
+/>
 
       {/* Hotspot 3 - Onion bulb */}
       <OnionHotspot
