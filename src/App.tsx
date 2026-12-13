@@ -4,6 +4,7 @@ import AboutSection from './components/sections/AboutSection';
 import './App.css';
 import ProduceSection from './components/sections/ProduceSection';
 import Header from './components/layout/Header';
+import Footer from './components/layout/Footer';
 
 function App() {
 
@@ -47,6 +48,7 @@ function App() {
         <ProduceSection />
 
       </main>
+      <Footer />
 
     </div>
   );

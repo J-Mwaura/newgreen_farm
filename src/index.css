@@ -1,4 +1,54 @@
-* {
+/* ========================================
+   1. GLOBAL DESIGN VARIABLES
+======================================== */
+
+:root {
+  /* Brand colours */
+  --colour-primary: #153c2b;
+  --colour-secondary: #64804b;
+  --colour-accent: #b9d69c;
+
+  /* Background colours */
+  --colour-background: #f5f3e9;
+  --colour-white: #ffffff;
+  --colour-surface: #e6eddf;
+
+  /* Text colours */
+  --colour-text: #183b28;
+  --colour-text-muted: #596b57;
+
+  /* Product colours */
+  --colour-onion: #802547;
+
+  /* Border colours */
+  --colour-border: #e1e8dc;
+
+  /* Layout */
+  --container-width: 1280px;
+  --header-height: 80px;
+
+  /* Typography */
+  --font-family: Arial, Helvetica, sans-serif;
+
+  /* Border radius */
+  --radius-small: 8px;
+  --radius-medium: 16px;
+  --radius-large: 24px;
+
+  /* Shadows */
+  --shadow-small: 0 4px 12px rgba(21, 60, 43, 0.06);
+  --shadow-medium: 0 8px 24px rgba(21, 60, 43, 0.08);
+  --shadow-large: 0 16px 40px rgba(21, 60, 43, 0.12);
+}
+
+
+/* ========================================
+   2. GLOBAL RESET
+======================================== */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -7,11 +57,92 @@ body,
 #root {
   margin: 0;
   padding: 0;
+
   min-height: 100%;
   width: 100%;
 }
 
+#root {
+  min-height: 100vh;
+}
+
+
+/* ========================================
+   3. GLOBAL SCROLLING
+======================================== */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 10px);
+}
+
+
+/* ========================================
+   4. GLOBAL TYPOGRAPHY
+======================================== */
+
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-family);
+
+  background-color: var(--colour-background);
+  color: var(--colour-text);
+
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* ========================================
+   5. GLOBAL MEDIA
+======================================== */
+
+img {
+  max-width: 100%;
+}
+
+
+/* ========================================
+   6. FORM ELEMENTS
+======================================== */
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+
+/* ========================================
+   7. KEYBOARD ACCESSIBILITY
+======================================== */
+
+:focus-visible {
+  outline: 2px solid var(--colour-secondary);
+  outline-offset: 4px;
+}
+
+
+/* ========================================
+   8. TEXT SELECTION
+======================================== */
+
+::selection {
+  background-color: var(--colour-accent);
+  color: var(--colour-primary);
+}
+
+
+/* ========================================
+   9. REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

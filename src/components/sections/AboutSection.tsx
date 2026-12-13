@@ -4,6 +4,7 @@ import {
   Droplets,
   Tractor
 } from 'lucide-react';
+import './AboutSection.css';
 
 export default function AboutSection() {
 

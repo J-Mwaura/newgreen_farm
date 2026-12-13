@@ -1,6 +1,6 @@
 import ProduceCard from '../ui/ProduceCard';
 import { produce } from '../../data/produce';
-
+import './ProduceSection.css';
 export default function ProduceSection() {
   return (
     <section id="produce" className="produce-section">

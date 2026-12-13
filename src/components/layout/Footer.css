@@ -1,0 +1,376 @@
+/* ========================================
+   SITE FOOTER
+======================================== */
+
+.site-footer {
+  width: 100%;
+  padding: 64px 32px 24px;
+
+  background-color: var(--colour-primary);
+  color: var(--colour-white);
+}
+
+.footer-container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+}
+
+
+/* ========================================
+   FOOTER GRID
+======================================== */
+
+.footer-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 2fr)
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  gap: 64px;
+  padding-bottom: 48px;
+}
+
+
+/* ========================================
+   FARM BRANDING
+======================================== */
+
+.footer-about {
+  min-width: 0;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+
+  margin-bottom: 24px;
+
+  color: var(--colour-white);
+  text-decoration: none;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 64px;
+  height: 64px;
+
+  flex-shrink: 0;
+}
+
+.footer-logo img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  border-radius: var(--radius-small);
+}
+
+.footer-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.footer-brand-name {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.footer-brand-location {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2px;
+
+  color: var(--colour-accent);
+}
+
+.footer-tagline {
+  margin: 0 0 16px;
+
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+
+  color: var(--colour-accent);
+}
+
+.footer-description {
+  max-width: 420px;
+  margin: 0;
+
+  font-size: 14px;
+  line-height: 1.9;
+
+  color: rgba(255, 255, 255, 0.8);
+}
+
+
+/* ========================================
+   FOOTER HEADINGS
+======================================== */
+
+.footer-heading {
+  margin: 0 0 24px;
+
+  font-size: 18px;
+  font-weight: 600;
+
+  color: var(--colour-white);
+}
+
+
+/* ========================================
+   QUICK LINKS
+======================================== */
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.footer-links a {
+  display: inline-block;
+
+  font-size: 14px;
+  line-height: 1.6;
+
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--colour-accent);
+  transform: translateX(4px);
+}
+
+
+/* ========================================
+   FARM INFORMATION
+======================================== */
+
+.footer-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  margin-bottom: 20px;
+
+  font-size: 14px;
+  line-height: 1.8;
+
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.footer-info-item svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+
+  color: var(--colour-accent);
+}
+
+.footer-info-item address {
+  font-style: normal;
+}
+
+
+/* ========================================
+   FOOTER BOTTOM
+======================================== */
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  padding-top: 24px;
+
+  border-top: 1px solid
+    rgba(255, 255, 255, 0.15);
+}
+
+.footer-copyright {
+  margin: 0;
+
+  font-size: 13px;
+  line-height: 1.6;
+
+  color: rgba(255, 255, 255, 0.7);
+}
+
+
+/* ========================================
+   BACK TO TOP
+======================================== */
+
+.footer-back-to-top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 10px 16px;
+
+  border: 1px solid
+    rgba(185, 214, 156, 0.4);
+
+  border-radius: var(--radius-small);
+
+  color: var(--colour-accent);
+
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.footer-back-to-top:hover {
+  background-color: var(--colour-accent);
+  color: var(--colour-primary);
+}
+
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+.site-footer a:focus-visible {
+  outline: 2px solid var(--colour-accent);
+  outline-offset: 5px;
+}
+
+
+/* ========================================
+   TABLET DEVICES
+======================================== */
+
+@media (max-width: 1000px) {
+
+  .site-footer {
+    padding: 48px 24px 24px;
+  }
+
+  .footer-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 40px;
+  }
+
+  .footer-about {
+    grid-column: 1 / -1;
+  }
+
+  .footer-description {
+    max-width: 600px;
+  }
+
+}
+
+
+/* ========================================
+   MOBILE DEVICES
+======================================== */
+
+@media (max-width: 600px) {
+
+  .site-footer {
+    padding: 40px 16px 24px;
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 32px;
+    padding-bottom: 32px;
+  }
+
+  .footer-about {
+    grid-column: auto;
+  }
+
+  .footer-logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .footer-brand {
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .footer-brand-name {
+    font-size: 17px;
+    letter-spacing: 1.5px;
+  }
+
+  .footer-brand-location {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .footer-heading {
+    margin-bottom: 20px;
+    font-size: 17px;
+  }
+
+  .footer-links {
+    gap: 12px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+
+    gap: 16px;
+
+    text-align: center;
+  }
+
+  .footer-copyright {
+    font-size: 12px;
+  }
+
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .footer-links a,
+  .footer-back-to-top {
+    transition: none;
+  }
+
+  .footer-links a:hover {
+    transform: none;
+  }
+
+}

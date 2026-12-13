@@ -20,6 +20,7 @@ import type {
 
 import OnionModel from './OnionModel';
 import OnionLighting from './OnionLighting';
+import './OnionViewer.css';
 
 export default function OnionViewer() {
 

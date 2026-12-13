@@ -1,0 +1,308 @@
+/* ========================================
+   1. INTERACTIVE ONION EXPERIENCE
+======================================== */
+
+.onion-experience {
+  width: 100%;
+  max-width: 1000px;
+
+  margin: 0 auto;
+}
+
+
+/* ========================================
+   2. INTERACTIVE 3D VIEWER
+======================================== */
+
+.onion-viewer {
+  position: relative;
+
+  width: 100%;
+  max-width: 900px;
+  height: 450px;
+
+  margin: 0 auto;
+
+  background: radial-gradient(
+    ellipse at center,
+    #ffffff 0%,
+    #f5f3eb 55%,
+    #e9e8df 100%
+  );
+
+  border-radius: var(--radius-large);
+
+  overflow: hidden;
+}
+
+
+/* ========================================
+   3. VIEWER CONTROLS
+======================================== */
+
+.viewer-controls {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin-top: 16px;
+}
+
+.viewer-control-button {
+  padding: 12px 22px;
+
+  border: 1px solid #205a36;
+  border-radius: var(--radius-small);
+
+  background-color: #205a36;
+  color: var(--colour-white);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.viewer-control-button:hover {
+  background-color: #367c49;
+
+  transform: translateY(-2px);
+}
+
+.viewer-control-button:active {
+  transform: translateY(0);
+}
+
+.viewer-control-button:focus-visible {
+  outline: 3px solid #9fc58d;
+  outline-offset: 3px;
+}
+
+
+/* ========================================
+   4. ROTATION STATUS
+======================================== */
+
+.rotation-status {
+  margin: 12px 0 0;
+
+  color: var(--colour-text-muted);
+
+  font-size: 13px;
+  line-height: 1.6;
+
+  text-align: center;
+}
+
+
+/* ========================================
+   5. 3D MODEL LOADING INDICATOR
+======================================== */
+
+.model-loading {
+  white-space: nowrap;
+
+  padding: 12px 20px;
+
+  background-color: rgba(255, 255, 255, 0.95);
+  color: #205a36;
+
+  border-radius: var(--radius-small);
+
+  font-size: 14px;
+  font-weight: 500;
+
+  box-shadow: var(--shadow-small);
+}
+
+
+/* ========================================
+   6. INTERACTIVE ONION HOTSPOTS
+======================================== */
+
+.hotspot-container {
+  position: relative;
+
+  font-family: var(--font-family);
+}
+
+.hotspot-button {
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid var(--colour-white);
+  border-radius: 50%;
+
+  background-color: #205a36;
+  color: var(--colour-white);
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow: 0 0 0 5px rgba(32, 90, 54, 0.2);
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.hotspot-button:hover,
+.hotspot-button.active {
+  background-color: #367c49;
+
+  transform: scale(1.12);
+}
+
+.hotspot-button:focus-visible {
+  outline: 3px solid var(--colour-accent);
+  outline-offset: 4px;
+}
+
+
+/* ========================================
+   7. HOTSPOT INFORMATION PANEL
+======================================== */
+
+.hotspot-information {
+  position: absolute;
+
+  left: 44px;
+  top: -20px;
+
+  width: 220px;
+
+  padding: 16px;
+
+  background-color: var(--colour-white);
+  color: var(--colour-text);
+
+  border: 1px solid #dce5d7;
+  border-radius: 12px;
+
+  text-align: left;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.hotspot-information h3 {
+  margin: 0 0 8px;
+
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.hotspot-information p {
+  margin: 0 0 12px;
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+
+/* ========================================
+   8. HOTSPOT CLOSE BUTTON
+======================================== */
+
+.hotspot-close {
+  padding: 6px 12px;
+
+  border: none;
+  border-radius: 5px;
+
+  background-color: #205a36;
+  color: var(--colour-white);
+
+  font-size: 12px;
+
+  cursor: pointer;
+
+  transition: background-color 0.2s ease;
+}
+
+.hotspot-close:hover {
+  background-color: #367c49;
+}
+
+.hotspot-close:focus-visible {
+  outline: 2px solid var(--colour-secondary);
+  outline-offset: 3px;
+}
+
+
+/* ========================================
+   9. MOBILE RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 600px) {
+
+  .onion-viewer {
+    height: 350px;
+
+    border-radius: var(--radius-medium);
+  }
+
+  .viewer-controls {
+    gap: 8px;
+  }
+
+  .viewer-control-button {
+    padding: 10px 16px;
+
+    font-size: 12px;
+  }
+
+  .hotspot-information {
+    width: 180px;
+
+    padding: 12px;
+  }
+
+  .hotspot-information h3 {
+    font-size: 14px;
+  }
+
+  .hotspot-information p {
+    font-size: 12px;
+  }
+
+  .rotation-status {
+    font-size: 12px;
+  }
+
+}
+
+
+/* ========================================
+   10. REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hotspot-button,
+  .hotspot-close,
+  .viewer-control-button {
+    transition: none;
+  }
+
+  .hotspot-button:hover,
+  .hotspot-button.active,
+  .viewer-control-button:hover,
+  .viewer-control-button:active {
+    transform: none;
+  }
+
+}

@@ -1,0 +1,107 @@
+/* ========================================
+   1. OUR PRODUCE SECTION
+======================================== */
+
+.produce-section {
+  width: 100%;
+
+  padding: 96px 32px;
+
+  background-color: var(--colour-background);
+}
+
+.produce-container {
+  width: 100%;
+  max-width: var(--container-width);
+
+  margin: 0 auto;
+}
+
+
+/* ========================================
+   2. SECTION HEADING
+======================================== */
+
+.produce-section-heading {
+  width: 100%;
+  max-width: 700px;
+
+  margin: 0 auto 48px;
+
+  text-align: center;
+}
+
+.produce-section-heading p {
+  margin: 0;
+
+  color: var(--colour-text-muted);
+
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+
+/* ========================================
+   3. PRODUCE GRID
+======================================== */
+
+.produce-grid {
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr);
+
+  width: 100%;
+
+  gap: 32px;
+}
+
+
+/* ========================================
+   4. TABLET RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1000px) {
+
+  .produce-section {
+    padding: 64px 24px;
+  }
+
+  .produce-container {
+    max-width: 700px;
+  }
+
+  .produce-section-heading {
+    margin-bottom: 40px;
+  }
+
+  .produce-grid {
+    gap: 24px;
+  }
+
+}
+
+
+/* ========================================
+   5. MOBILE RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 600px) {
+
+  .produce-section {
+    padding: 48px 16px;
+  }
+
+  .produce-section-heading {
+    margin-bottom: 32px;
+  }
+
+  .produce-section-heading p {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .produce-grid {
+    gap: 24px;
+  }
+
+}

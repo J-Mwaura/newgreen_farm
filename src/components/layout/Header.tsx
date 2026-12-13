@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { Sprout, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+
+import './Header.css';
 
 const navigationLinks = [
   { label: 'Home', href: '#home' },
@@ -29,9 +31,14 @@ export default function Header() {
           aria-label="Newgreen Farm home"
         >
 
-          <div className="brand-icon">
-            <Sprout size={32} strokeWidth={1.8} />
-          </div>
+          <div className="brand-logo">
+  <img
+    src="/logo/newgreen-farm-logo.jpg"
+    alt="Newgreen Farm logo"
+    width={56}
+    height={56}
+  />
+</div>
 
           <div className="brand-text">
 
@@ -70,8 +77,12 @@ export default function Header() {
         <button
           type="button"
           className="mobile-menu-button"
-          onClick={() => setMenuOpen(previous => !previous)}
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          onClick={() =>
+            setMenuOpen(previous => !previous)
+          }
+          aria-label={
+            menuOpen ? 'Close menu' : 'Open menu'
+          }
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
         >

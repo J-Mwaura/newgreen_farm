@@ -1,0 +1,316 @@
+/* ========================================
+   1. WEBSITE HEADER
+======================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  width: 100%;
+
+  background-color: var(--colour-primary);
+  color: var(--colour-white);
+
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.header-container {
+  width: 100%;
+  max-width: var(--container-width);
+  min-height: var(--header-height);
+
+  margin: 0 auto;
+  padding: 16px 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+}
+
+
+/* ========================================
+   2. FARM BRANDING
+======================================== */
+
+.farm-brand {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  flex-shrink: 0;
+
+  color: var(--colour-white);
+  text-decoration: none;
+}
+
+.brand-icon {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border: 1px solid rgba(185, 214, 156, 0.35);
+  border-radius: 12px;
+
+  color: var(--colour-accent);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.brand-name {
+  font-size: 19px;
+  font-weight: 700;
+
+  letter-spacing: 2px;
+}
+
+.brand-location {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+
+  color: var(--colour-accent);
+}
+
+
+/* ========================================
+   3. DESKTOP NAVIGATION
+======================================== */
+
+.desktop-navigation {
+  display: flex;
+  align-items: center;
+
+  gap: 28px;
+}
+
+.desktop-navigation a {
+  position: relative;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  color: rgba(255, 255, 255, 0.9);
+
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition: color 0.2s ease;
+}
+
+.desktop-navigation a:hover {
+  color: var(--colour-accent);
+}
+
+.desktop-navigation a::after {
+  content: '';
+
+  position: absolute;
+
+  left: 0;
+  bottom: -8px;
+
+  width: 0;
+  height: 2px;
+
+  background-color: var(--colour-accent);
+
+  transition: width 0.25s ease;
+}
+
+.desktop-navigation a:hover::after {
+  width: 100%;
+}
+
+
+/* ========================================
+   4. MOBILE MENU BUTTON
+======================================== */
+
+.mobile-menu-button {
+  display: none;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  background: transparent;
+  border: none;
+
+  color: var(--colour-white);
+
+  padding: 8px;
+
+  cursor: pointer;
+}
+
+.mobile-menu-button:hover {
+  color: var(--colour-accent);
+}
+
+
+/* ========================================
+   5. MOBILE NAVIGATION
+======================================== */
+
+.mobile-navigation,
+.mobile-navigation[hidden] {
+  display: none;
+}
+
+.mobile-navigation a {
+  padding: 16px 0;
+
+  color: var(--colour-white);
+
+  font-size: 15px;
+  font-weight: 500;
+
+  text-decoration: none;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  transition: color 0.2s ease;
+}
+
+.mobile-navigation a:hover {
+  color: var(--colour-accent);
+}
+
+.mobile-navigation a:last-child {
+  border-bottom: none;
+}
+
+
+/* ========================================
+   6. ACCESSIBILITY
+======================================== */
+
+.site-header a:focus-visible,
+.mobile-menu-button:focus-visible {
+  outline: 2px solid var(--colour-accent);
+  outline-offset: 5px;
+}
+
+
+/* ========================================
+   7. TABLET RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 900px) {
+
+  .header-container {
+    padding: 14px 24px;
+  }
+
+  .desktop-navigation {
+    display: none;
+  }
+
+  .mobile-menu-button {
+    display: flex;
+  }
+
+  .mobile-navigation:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+
+    padding: 8px 24px 24px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+}
+
+
+/* ========================================
+   8. MOBILE RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 600px) {
+
+  .header-container {
+    padding: 12px 16px;
+    gap: 16px;
+  }
+
+  .mobile-navigation:not([hidden]) {
+    padding: 8px 16px 20px;
+  }
+
+  .brand-name {
+    font-size: 17px;
+    letter-spacing: 1.5px;
+  }
+
+  .brand-location {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+}
+
+
+/* ========================================
+   9. SMALL MOBILE DEVICES
+======================================== */
+
+@media (max-width: 480px) {
+
+  .header-container {
+    gap: 12px;
+  }
+
+  .farm-brand {
+    gap: 8px;
+  }
+
+  .brand-name {
+    font-size: 15px;
+    letter-spacing: 1.5px;
+  }
+
+  .brand-location {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .brand-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-icon svg {
+    width: 26px;
+    height: 26px;
+  }
+
+}
+
+
+/* ========================================
+   10. REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .desktop-navigation a,
+  .desktop-navigation a::after,
+  .mobile-navigation a {
+    transition: none;
+  }
+
+}

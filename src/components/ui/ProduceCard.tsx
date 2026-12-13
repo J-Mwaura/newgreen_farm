@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 
 import type { Produce } from '../../data/produce';
+import './ProduceCard.css';
 
 interface ProduceCardProps {
   product: Produce;

@@ -1,0 +1,376 @@
+/* ========================================
+   1. PRODUCE CARD
+======================================== */
+
+.produce-card {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  width: 100%;
+
+  overflow: hidden;
+
+  background-color: var(--colour-white);
+
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius-large);
+
+  box-shadow: var(--shadow-medium);
+}
+
+
+/* ========================================
+   2. PRODUCE PHOTOGRAPH
+======================================== */
+
+.produce-image-container {
+  position: relative;
+
+  min-width: 0;
+  min-height: 460px;
+
+  overflow: hidden;
+
+  background-color: var(--colour-surface);
+}
+
+.produce-image {
+  position: absolute;
+
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+
+/* ========================================
+   3. IMAGE PLACEHOLDER
+======================================== */
+
+.produce-image-placeholder {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+
+  padding: 32px;
+
+  background: linear-gradient(
+    135deg,
+    var(--colour-surface),
+    #cbdcc2
+  );
+
+  color: var(--colour-secondary);
+
+  text-align: center;
+}
+
+.produce-image-placeholder h3 {
+  margin: 24px 0 8px;
+
+  color: var(--colour-primary);
+
+  font-size: 24px;
+}
+
+.produce-image-placeholder p {
+  margin: 0;
+
+  font-size: 14px;
+}
+
+
+/* ========================================
+   4. PRODUCE CONTENT
+======================================== */
+
+.produce-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  min-width: 0;
+
+  padding: 48px;
+}
+
+.produce-category {
+  margin-bottom: 16px;
+
+  color: var(--colour-secondary);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.produce-name {
+  margin: 0 0 24px;
+
+  color: var(--colour-primary);
+
+  font-size: 36px;
+  font-weight: 700;
+
+  line-height: 1.2;
+}
+
+.produce-description {
+  margin: 0 0 24px;
+
+  color: var(--colour-text-muted);
+
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+
+/* ========================================
+   5. PRODUCE LOCATION
+======================================== */
+
+.produce-location {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  color: var(--colour-secondary);
+
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.produce-location svg {
+  flex-shrink: 0;
+}
+
+
+/* ========================================
+   6. PRODUCE FEATURES
+======================================== */
+
+.produce-features {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+
+  margin: 28px 0;
+  padding: 24px 0;
+
+  border-top: 1px solid var(--colour-border);
+  border-bottom: 1px solid var(--colour-border);
+
+  list-style: none;
+}
+
+.produce-features li {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  color: var(--colour-text);
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.produce-features svg {
+  flex-shrink: 0;
+
+  color: var(--colour-secondary);
+}
+
+
+/* ========================================
+   7. EXPLORE IN 3D BUTTON
+======================================== */
+
+.produce-explore-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+
+  gap: 12px;
+
+  padding: 15px 24px;
+
+  background-color: var(--colour-primary);
+  color: var(--colour-white);
+
+  border-radius: var(--radius-small);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.produce-explore-button:hover {
+  background-color: #367c49;
+
+  transform: translateY(-2px);
+}
+
+.produce-explore-button:active {
+  transform: translateY(0);
+}
+
+.produce-explore-button svg {
+  flex-shrink: 0;
+}
+
+.produce-explore-button:focus-visible {
+  outline: 3px solid var(--colour-secondary);
+  outline-offset: 4px;
+}
+
+
+/* ========================================
+   8. TABLET RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1000px) {
+
+  .produce-card {
+    grid-template-columns: minmax(0, 1fr);
+
+    max-width: 700px;
+
+    margin: 0 auto;
+  }
+
+  .produce-image-container {
+    min-height: 350px;
+  }
+
+  .produce-image-placeholder {
+    min-height: 350px;
+  }
+
+  .produce-content {
+    padding: 36px;
+  }
+
+}
+
+
+/* ========================================
+   9. MOBILE RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 600px) {
+
+  .produce-card {
+    border-radius: 18px;
+  }
+
+  .produce-image-container {
+    min-height: 280px;
+  }
+
+  .produce-image-placeholder {
+    min-height: 280px;
+
+    padding: 24px;
+  }
+
+  .produce-content {
+    padding: 24px;
+  }
+
+  .produce-name {
+    margin-bottom: 20px;
+
+    font-size: 28px;
+  }
+
+  .produce-description {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .produce-features {
+    gap: 14px;
+
+    margin: 24px 0;
+    padding: 20px 0;
+  }
+
+  .produce-explore-button {
+    width: 100%;
+  }
+
+}
+
+
+/* ========================================
+   10. SMALL MOBILE DEVICES
+======================================== */
+
+@media (max-width: 480px) {
+
+  .produce-image-container {
+    min-height: 240px;
+  }
+
+  .produce-image-placeholder {
+    min-height: 240px;
+  }
+
+  .produce-content {
+    padding: 20px;
+  }
+
+  .produce-name {
+    font-size: 26px;
+  }
+
+  .produce-explore-button {
+    padding: 14px 16px;
+  }
+
+}
+
+
+/* ========================================
+   11. REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .produce-explore-button {
+    transition: none;
+  }
+
+  .produce-explore-button:hover,
+  .produce-explore-button:active {
+    transform: none;
+  }
+
+}
